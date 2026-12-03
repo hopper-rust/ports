@@ -1,0 +1,46 @@
+# Hopper ports
+
+Fabric and NeoForge client mods ported to [Horizon](https://playhorizon.dev) with [Hopper](https://usehopper.dev), one folder per mod. Each one is tested in game before it goes on the [Horizon registry](https://github.com/rdbtCVS/horizon-mods).
+
+**Hopper is not an official Horizon or Sunrise project, and these ports are not made by the original mods' authors.** Each port credits the mod it comes from.
+
+| Mod | Original | License |
+| --- | --- | --- |
+| [ShowFPS](showfps) | [ShowFPS](https://modrinth.com/mod/showfps) by Minecraft_duda | MIT |
+
+## How it's laid out
+
+Each folder is a whole Horizon mod project, as `cargo horizon-mod new` makes one:
+
+```
+showfps/
+  Cargo.toml
+  horizon-mod.toml   # id, version, the Horizon build it's pinned to, credits
+  LICENSE            # the original mod's license, kept as it is
+  README.md          # what it does, how it was ported, how it was tested
+  src/
+  assets/
+```
+
+Every folder has its own license: **the license of the mod it ports.** There is no license for the repository as a whole.
+
+## Building one
+
+```sh
+cd showfps
+cargo horizon-mod build
+```
+
+The first `cargo horizon-mod` command fetches the pinned Horizon SDK into `.horizon/`.
+
+## Releases
+
+Each mod is released on its own, tagged `<id>-v<version>` (for example `showfps-v0.1.0`), with its `.hmod` attached. The Horizon registry entry links to that file and to the mod's folder here as its `source`.
+
+## Adding a port
+
+1. The original's license must allow a port (Hopper checks this first). Keep its `LICENSE` and copyright notices, and credit it in `README.md` and `credits` in `horizon-mod.toml`.
+2. Add the mod as a new folder, and say in its README how it was ported and how you tested it in game.
+3. Open a pull request. Once it's merged and released, publish it on the Horizon registry, then list it in Hopper's [`ports/`](https://github.com/hopper-rust/hopper/tree/main/ports) folder so usehopper.dev shows it as already ported.
+
+A port you keep in your own repository doesn't need to be here: list it in Hopper's `ports/` folder all the same.

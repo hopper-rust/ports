@@ -1,0 +1,16 @@
+id = "showfps"
+name = "ShowFPS"
+version = "0.1.0"
+description = "Display FPS on screen with customizable settings."
+authors = ["selfmonoraque5"]
+license = "MIT"
+credits = "Port of ShowFPS by Minecraft_duda (MIT, https://modrinth.com/mod/showfps), started with Hopper. Not affiliated with ShowFPS."
+api = "0.2"
+side = "client"
+capabilities = ["registries"]
+
+# The Horizon build Hopper checked the library against. Pin the build you test on.
+[native]
+game = "26.3"
+horizon = "f1bb66f353cf67f2aa4665293fc75c8d91186fc7"
+mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"
