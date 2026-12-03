@@ -1,6 +1,6 @@
 # Hopper ports
 
-Fabric and NeoForge client mods ported to [Horizon](https://playhorizon.dev) with [Hopper](https://usehopper.dev), one folder per mod. Each one is tested in game before it goes on the [Horizon registry](https://github.com/rdbtCVS/horizon-mods).
+Fabric and NeoForge client mods ported to [Horizon](https://playhorizon.dev) with [Hopper](https://usehopper.dev), one folder per mod. Each one is tested in game before it is released.
 
 **Hopper is not an official Horizon or Sunrise project, and these ports are not made by the original mods' authors.** Each port credits the mod it comes from.
 
