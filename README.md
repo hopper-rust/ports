@@ -42,6 +42,6 @@ Each mod is released on its own, tagged `<id>-v<version>` (for example `showfps-
 
 1. The original's license must allow a port (Hopper checks this first). Keep its `LICENSE` and copyright notices, and credit it in `README.md` and `credits` in `horizon-mod.toml`.
 2. Add the mod as a new folder, and say in its README how it was ported and how you tested it in game.
-3. Open a pull request. Once it's merged and released, list it in Hopper's [`ports/`](https://github.com/hopper-rust/hopper/tree/main/ports) folder with `release = "<id>-v<version>"`, so usehopper.dev shows it as already ported.
+3. Open a pull request. Once it's merged and released, list it in Hopper's [`ports/`](https://github.com/hopper-rust/hopper/tree/main/ports) folder with its release as `download` and its folder as `source`, so usehopper.dev shows it as already ported.
 
-A port you keep in your own repository doesn't need to be here: publish it on the Horizon registry and list it in Hopper's `ports/` folder with its registry id.
+A port you keep in your own repository doesn't need to be here: list it in Hopper's `ports/` folder all the same, with its registry id or its own release and source.
