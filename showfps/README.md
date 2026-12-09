@@ -12,7 +12,11 @@ Shows the frame rate in the HUD's top-left corner: red under 60, green from 60 t
 
 ## Tested
 
-In game on Horizon build f1bb66f (2026-11-24): the counter shows and matches the game's own FPS, the colours follow the frame rate, N opens the screen, its buttons switch the options at once, Done closes it, and F3 hides the counter.
+In game on Horizon build 11cd443 (2026-12-09, version 0.1.1): the counter shows and matches the game's own FPS, the colours follow the frame rate, N opens the screen, its buttons switch the options at once, Done closes it, and F3 hides the counter. First tested on f1bb66f (2026-11-24, version 0.1.0).
+
+## Versions
+
+- 0.1.1: pinned to Horizon 11cd443. 0.1.0 was pinned to f1bb66f, which the launcher no longer has since Horizon moved to its own download mirror, so it refused to build 0.1.0. The code is the same.
 
 ## License
 
