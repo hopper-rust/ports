@@ -51,7 +51,7 @@ jobs:
         run: |
           git init -q ~/hz && cd ~/hz
           git remote add origin https://gitlab.com/horizon-rust/horizon.git
-          git sparse-checkout set --no-cone '/Cargo.toml' '/Cargo.lock' '/crates/' '/docs/' '/xtask/' '/third_party/'
+          git sparse-checkout set --no-cone '/Cargo.toml' '/Cargo.lock' '/crates/' '/docs/' '/xtask/' '/third_party/' '/tools/'
           git fetch -q --depth 1 --filter=blob:none origin "$SHA"
           git checkout -q FETCH_HEAD
           cargo install --locked --path crates/cargo-horizon-mod --root ~/hz-tool
