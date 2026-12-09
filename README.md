@@ -36,12 +36,12 @@ The first `cargo horizon-mod` command fetches the pinned Horizon SDK into `.hori
 
 ## Releases
 
-Each mod is released on its own, tagged `<id>-v<version>` (for example `showfps-v0.1.0`), with its `.hmod` attached. The Horizon registry entry links to that file and to the mod's folder here as its `source`.
+Each mod is released on its own, tagged `<id>-v<version>` (for example `showfps-v0.1.0`), with its `.hmod` attached. These ports are **not on the Horizon registry**: download the `.hmod` from its release and add it in the Horizon launcher. [usehopper.dev/ports](https://usehopper.dev/ports) lists them with a link to each release.
 
 ## Adding a port
 
 1. The original's license must allow a port (Hopper checks this first). Keep its `LICENSE` and copyright notices, and credit it in `README.md` and `credits` in `horizon-mod.toml`.
 2. Add the mod as a new folder, and say in its README how it was ported and how you tested it in game.
-3. Open a pull request. Once it's merged and released, publish it on the Horizon registry, then list it in Hopper's [`ports/`](https://github.com/hopper-rust/hopper/tree/main/ports) folder so usehopper.dev shows it as already ported.
+3. Open a pull request. Once it's merged and released, list it in Hopper's [`ports/`](https://github.com/hopper-rust/hopper/tree/main/ports) folder with its release as `download` and its folder as `source`, so usehopper.dev shows it as already ported.
 
-A port you keep in your own repository doesn't need to be here: list it in Hopper's `ports/` folder all the same.
+A port you keep in your own repository doesn't need to be here: list it in Hopper's `ports/` folder all the same, with its registry id or its own release and source.
