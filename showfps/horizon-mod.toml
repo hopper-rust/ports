@@ -1,6 +1,6 @@
 id = "showfps"
 name = "ShowFPS"
-version = "0.1.1"
+version = "1.0.0"
 description = "Display FPS on screen with customizable settings."
 authors = ["selfmonoraque5"]
 license = "MIT"
