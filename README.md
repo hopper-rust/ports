@@ -7,6 +7,7 @@ Fabric and NeoForge client mods ported to [Horizon](https://playhorizon.dev) wit
 | Mod | Original | License |
 | --- | --- | --- |
 | [ShowFPS](showfps) | [ShowFPS](https://modrinth.com/mod/showfps) by Minecraft_duda | MIT |
+| [Logical Zoom](logical_zoom) | [Logical Zoom](https://modrinth.com/mod/logical-zoom) by LogicalGeekBoy and others | MIT |
 
 ## How it's laid out
 

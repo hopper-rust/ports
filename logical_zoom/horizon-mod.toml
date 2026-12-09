@@ -1,0 +1,16 @@
+id = "logical_zoom"
+name = "Logical Zoom"
+version = "1.0.0"
+description = "A simple zoom key: hold C to zoom in, with a smooth camera and no hands in the way."
+authors = ["selfmonoraque5"]
+license = "MIT"
+credits = "Port of Logical Zoom by LogicalGeekBoy, mraspberry, wifi-left, cythorg, BJTMastermind, 0xJoeMama, OpenBagTwo, Ruben, Fulgar and R00tB33rMan (MIT, https://modrinth.com/mod/logical-zoom), started with Hopper. Not affiliated with Logical Zoom."
+api = "0.2"
+side = "client"
+capabilities = ["registries"]
+
+# The Horizon build it was tested on: Dec 6 (11cd443).
+[native]
+game = "26.3"
+horizon = "11cd4438f756aa5ed1fb90802dfde0cf7a9e38be"
+mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"
