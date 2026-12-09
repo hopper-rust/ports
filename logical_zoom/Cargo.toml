@@ -1,0 +1,11 @@
+[package]
+name = "mod-logical-zoom"
+version = "1.0.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "Logical Zoom for Horizon."
+
+[dependencies]
+# The pinned SDK's API crate, fetched into .horizon/sdk/ by any `cargo horizon-mod` command.
+horizon-mod-api = { path = ".horizon/sdk/api/crates/horizon-mod-api" }
