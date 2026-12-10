@@ -34,6 +34,10 @@ cargo horizon-mod build
 
 The first `cargo horizon-mod` command fetches the pinned Horizon SDK into `.horizon/`.
 
+## Checks
+
+GitHub runs [`check.yml`](.github/workflows/check.yml) on every pull request, on main and once a day. For each port it runs Horizon's own tool: `cargo horizon-mod check` (it still builds for the Horizon build it's pinned to) and `cargo horizon-mod fits` (it also fits the newest Nightly on Horizon's download mirror). A port that stops fitting a new Nightly fails the daily run, so it can be repinned and re-released before players find out.
+
 ## Releases
 
 Each mod is released on its own, tagged `<id>-v<version>` (for example `showfps-v0.1.0`), with its `.hmod` attached. These ports are **not on the Horizon registry**: download the `.hmod` from its release and add it in the Horizon launcher. [usehopper.dev/ports](https://usehopper.dev/ports) lists them with a link to each release.

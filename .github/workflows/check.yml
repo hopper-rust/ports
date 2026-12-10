@@ -1,0 +1,87 @@
+# Checks every port with Horizon's own tool, cargo horizon-mod:
+# - `check`: the port still builds for the Horizon build it is pinned to.
+# - `fits`: it also fits the newest Nightly on Horizon's download mirror.
+# It runs on pull requests, on main, and once a day, so a Nightly that
+# breaks a port shows up here before players find it.
+name: check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  HORIZON_SDK_BASE: https://dl.playhorizon.dev
+
+jobs:
+  ports:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Find the newest Nightly
+        id: nightly
+        run: |
+          sha=$(curl -fsSL "$HORIZON_SDK_BASE/catalog.json" | python3 -c '
+          import json, sys
+          builds = [r["build"] for r in json.load(sys.stdin)["releases"] if r.get("build")]
+          print(max(builds, key=lambda b: b["published_at"])["commit"])')
+          echo "Newest Nightly: $sha"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+
+      # The tool is built from Horizon's source at that Nightly, and kept
+      # in the cache until the next Nightly.
+      - uses: actions/cache@v4
+        id: tool
+        with:
+          path: ~/hz-tool
+          key: cargo-horizon-mod-${{ steps.nightly.outputs.sha }}
+
+      - name: Build cargo-horizon-mod
+        if: steps.tool.outputs.cache-hit != 'true'
+        env:
+          SHA: ${{ steps.nightly.outputs.sha }}
+        run: |
+          git init -q ~/hz && cd ~/hz
+          git remote add origin https://gitlab.com/horizon-rust/horizon.git
+          git sparse-checkout set --no-cone '/Cargo.toml' '/Cargo.lock' '/crates/' '/docs/' '/xtask/' '/third_party/' '/tools/'
+          git fetch -q --depth 1 --filter=blob:none origin "$SHA"
+          git checkout -q FETCH_HEAD
+          cargo install --locked --path crates/cargo-horizon-mod --root ~/hz-tool
+
+      - name: Check every port
+        env:
+          SHA: ${{ steps.nightly.outputs.sha }}
+        run: |
+          export PATH="$HOME/hz-tool/bin:$PATH"
+          failed=""
+          echo "| Port | Builds for its pin | Fits Nightly ${SHA:0:7} |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| --- | --- | --- |" >> "$GITHUB_STEP_SUMMARY"
+          for manifest in */horizon-mod.toml; do
+            port=${manifest%/horizon-mod.toml}
+            echo "::group::$port"
+            built=yes; fits=yes
+            (cd "$port" && cargo horizon-mod check) || built=no
+            out=$(cd "$port" && cargo horizon-mod fits --build "$SHA" 2>&1) || true
+            echo "$out"
+            echo "$out" | grep -qE "^${SHA:0:7} +(fits|made for)\$" || fits=no
+            echo "::endgroup::"
+            echo "| $port | $built | $fits |" >> "$GITHUB_STEP_SUMMARY"
+            if [ $built = no ] || [ $fits = no ]; then
+              echo "::error::$port: builds for its pin: $built, fits Nightly ${SHA:0:7}: $fits"
+              failed="$failed $port"
+            fi
+          done
+          if [ -n "$failed" ]; then
+            echo "Needs a look:$failed"
+            exit 1
+          fi
